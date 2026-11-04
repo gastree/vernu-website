@@ -8,6 +8,7 @@ import {
   getHeroVideoChoice,
   HERO_MEDIA,
   HERO_VIDEO_PENDING,
+  markHeroVideoReady,
   MOBILE_HERO_QUERY,
 } from "@/lib/hero-video";
 import { buttonClass } from "@/components/ui/button-styles";
@@ -68,8 +69,10 @@ export function HeroVideo() {
     if (!video || !src) return;
     video.muted = true; // must be a property for autoplay policies; the attribute alone isn't enough in React
     video.play().catch(() => {
-      // Autoplay blocked (e.g. Low Power Mode): keep the poster and offer the play button.
+      // Autoplay blocked (e.g. Low Power Mode): keep the poster and offer the play button,
+      // and stop holding back the 3D viewers.
       setIsPaused(true);
+      markHeroVideoReady();
     });
   }, [src]);
 
@@ -107,7 +110,10 @@ export function HeroVideo() {
           disablePictureInPicture
           aria-hidden="true"
           tabIndex={-1}
-          onPlaying={() => setIsPlaying(true)}
+          onPlaying={() => {
+            setIsPlaying(true);
+            markHeroVideoReady();
+          }}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
             isPlaying ? "opacity-100" : "opacity-0"
           }`}

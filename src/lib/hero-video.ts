@@ -35,3 +35,26 @@ export function pickHeroVideo({ isMobile, reduceMotion }: { isMobile: boolean; r
   if (reduceMotion) return null;
   return isMobile ? HERO_MEDIA.mobile.video : HERO_MEDIA.desktop.video;
 }
+
+/** Longest the 3D viewers wait for the hero film before loading anyway (slow networks). */
+export const HERO_WAIT_MS = 5000;
+
+let markReady = () => {};
+const heroReady = new Promise<void>((resolve) => {
+  markReady = resolve;
+});
+
+/** Called by the hero video once it's playing (or once autoplay has been refused). */
+export function markHeroVideoReady(): void {
+  markReady();
+}
+
+/**
+ * Resolves once the hero film is playing, so heavier downloads (the 3D viewer) never compete
+ * with it. Resolves at once on pages without the hero, or when no film will load (reduced motion).
+ */
+export function whenHeroVideoReady(timeoutMs = HERO_WAIT_MS): Promise<void> {
+  const hasHero = Boolean(document.getElementById("hero-heading"));
+  if (!hasHero || getHeroVideoChoice((q) => window.matchMedia(q).matches) === null) return Promise.resolve();
+  return Promise.race([heroReady, new Promise<void>((resolve) => setTimeout(resolve, timeoutMs))]);
+}

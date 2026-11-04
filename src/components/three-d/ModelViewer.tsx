@@ -3,14 +3,14 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { REDUCED_MOTION_QUERY } from "@/lib/hero-video";
+import { REDUCED_MOTION_QUERY, whenHeroVideoReady } from "@/lib/hero-video";
 import { MESHOPT_DECODER_URL, type Model3D } from "@/lib/models";
 import { buttonClass } from "@/components/ui/button-styles";
 
 /**
  * Start fetching the viewer script and model this far before the section scrolls into view.
- * Kept small enough that, below a full-screen hero, nothing starts until the visitor scrolls,
- * so the hero video never competes with the 3D assets.
+ * On tall screens the section can be in view straight away, so loading also waits for the
+ * hero film to start playing (whenHeroVideoReady): the video always gets the bandwidth first.
  */
 const LOAD_MARGIN = "200px 0px";
 
@@ -65,7 +65,8 @@ export function ModelViewer({ model, cameraOrbit, className = "" }: ModelViewerP
           setPhase("fallback");
           return;
         }
-        loadViewerScript()
+        whenHeroVideoReady()
+          .then(loadViewerScript)
           .then(() => setPhase("ready"))
           .catch((error: unknown) => {
             console.error("[ModelViewer] could not load the 3D viewer", error);
