@@ -2,10 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/home/Hero";
 import { Reveal } from "@/components/motion/Reveal";
+import { buttonClass } from "@/components/ui/button-styles";
+import { Icon } from "@/components/ui/icons";
 import { ProductCard } from "@/components/product/ProductCard";
+import { Explore3D } from "@/components/three-d/Explore3D";
 import { getProduct, type Product, PRODUCTS } from "@/lib/products";
 
-const MARQUEE = ["Free UK delivery over £75", "New drops every Friday", "30-day returns", "Made to move"];
+// Promotions only; service info (returns, delivery) sits next to Add to bag and in the bag itself.
+const MARQUEE = ["Free UK delivery over £75", "New drops every Friday", "Made to move"];
+
+/** Feature at most this many products in the rail; "View all" covers the rest. */
+const RAIL_LIMIT = 6;
 
 const trainer = getProduct("pulse-1-core-black") as Product;
 const blackTee = getProduct("core-tee-black") as Product;
@@ -32,6 +39,8 @@ export default function HomePage() {
         </div>
       </div>
 
+      <Explore3D />
+
       {/* Bento: shop by category */}
       <section aria-labelledby="cats-heading" className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
         <Reveal>
@@ -54,7 +63,7 @@ export default function HomePage() {
                 sizes="(min-width: 768px) 55vw, 100vw"
                 className="mx-auto w-[88%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-3 group-hover:-rotate-3"
               />
-              <span className="relative self-start rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper">
+              <span className={buttonClass({ variant: "secondary", className: "self-start group-hover:border-ink" })}>
                 Shop trainers
               </span>
             </Link>
@@ -86,13 +95,13 @@ export default function HomePage() {
               Just dropped
             </h2>
           </Reveal>
-          <Link href="/shop" className="mb-2 shrink-0 font-semibold underline-offset-4 hover:underline">
-            View all
+          <Link href="/shop" className={buttonClass({ variant: "text", className: "mb-1 shrink-0" })}>
+            View all products
           </Link>
         </div>
-        <ul className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 sm:scroll-px-6 sm:px-6 xl:scroll-px-[max(1.5rem,calc((100vw_-_80rem)/2_+_1.5rem))] xl:px-[max(1.5rem,calc((100vw_-_80rem)/2_+_1.5rem))]">
-          {PRODUCTS.map((p) => (
-            <li key={p.id} className="w-[72vw] shrink-0 snap-start sm:w-[42vw] lg:w-[28vw] xl:w-[22rem]">
+        <ul className="peek-rail no-scrollbar mt-10 flex snap-x snap-mandatory overflow-x-auto pb-4">
+          {PRODUCTS.slice(0, RAIL_LIMIT).map((p) => (
+            <li key={p.id} className="snap-start">
               <ProductCard product={p} />
             </li>
           ))}
@@ -113,9 +122,10 @@ export default function HomePage() {
               <p className="mt-5 max-w-sm text-paper/70">{blackTee.description}</p>
               <Link
                 href={`/product/${blackTee.slug}`}
-                className="mt-8 inline-block rounded-full bg-volt px-7 py-4 font-bold text-ink transition-transform hover:scale-105"
+                className={buttonClass({ tone: "dark", className: "mt-8 gap-2.5" })}
               >
                 Shop the {blackTee.name}
+                <Icon name="arrow" />
               </Link>
             </div>
             <div className="relative aspect-[2/3] md:aspect-auto md:h-full md:min-h-[560px]">

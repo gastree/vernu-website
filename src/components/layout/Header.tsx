@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CartButton } from "@/components/cart/CartButton";
+import { buttonClass } from "@/components/ui/button-styles";
 import { UserMenu } from "./UserMenu";
 
 const NAV = [
@@ -14,7 +15,7 @@ const NAV = [
 export function Logo({ onDark = false }: { onDark?: boolean }) {
   const v = onDark ? "-light" : "";
   return (
-    <Link href="/" className="group flex items-center gap-2" aria-label="Vernu home">
+    <Link href="/" className="group flex min-h-11 items-center gap-2" aria-label="Vernu home">
       <Image
         src={`/brand/mark${v}.png`}
         alt=""
@@ -38,7 +39,7 @@ export function Header() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="relative rounded-full px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-ink hover:text-paper"
+                  className={buttonClass({ variant: "text", size: "sm", className: "px-3" })}
                 >
                   {item.label}
                 </Link>
@@ -54,10 +55,10 @@ export function Header() {
         </div>
       </div>
       <nav aria-label="Main (mobile)" className="no-scrollbar overflow-x-auto border-t border-ink/10 md:hidden">
-        <ul className="flex w-max gap-1 px-3 py-2">
+        <ul className="flex w-max gap-2 px-4 py-1">
           {NAV.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className="block rounded-full bg-mist px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap">
+              <Link href={item.href} className={buttonClass({ variant: "chip", size: "sm" })}>
                 {item.label}
               </Link>
             </li>

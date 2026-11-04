@@ -28,14 +28,18 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
   }
 }
 
-export async function startSession(user: SessionUser): Promise<void> {
+/**
+ * `remember: false` makes it a browser-session cookie: signed out when the browser closes.
+ * The sealed data still expires after a week either way.
+ */
+export async function startSession(user: SessionUser, { remember = true }: { remember?: boolean } = {}): Promise<void> {
   const sealed = await sealData({ user } satisfies SessionData, { password: password(), ttl: TTL_SECONDS });
   (await cookies()).set(COOKIE_NAME, sealed, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: TTL_SECONDS,
+    ...(remember ? { maxAge: TTL_SECONDS } : {}),
   });
 }
 

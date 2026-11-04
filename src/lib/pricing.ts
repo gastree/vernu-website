@@ -19,6 +19,10 @@ export const MAX_QTY = 10;
 export const SHIPPING_PENCE = 495;
 export const FREE_SHIPPING_FROM = 7500;
 
+/** Delivery charge for a bag subtotal (pence): free over the threshold, nothing for an empty bag. */
+export const shippingFor = (subtotal: number) =>
+  subtotal === 0 || subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_PENCE;
+
 export const formatPrice = (pence: number) =>
   new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" }).format(pence / 100);
 
@@ -38,6 +42,6 @@ function validateLine(line: CartLine): PricedLine {
 export function priceCart(cartLines: readonly CartLine[]): PricedCart {
   const lines = cartLines.map(validateLine);
   const subtotal = lines.reduce((sum, l) => sum + l.lineTotal, 0);
-  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_PENCE;
+  const shipping = shippingFor(subtotal);
   return { lines, subtotal, shipping, total: subtotal + shipping };
 }

@@ -14,10 +14,10 @@ export function Footer() {
         </div>
         <nav aria-label="Shop">
           <h2 className="font-display text-lg uppercase">Shop</h2>
-          <ul className="mt-3 space-y-2 text-sm text-paper/70">
+          <ul className="mt-1 text-sm text-paper/70">
             {CATEGORIES.map((c) => (
               <li key={c.id}>
-                <Link href={`/shop?cat=${c.id}`} className="hover:text-volt">
+                <Link href={`/shop?cat=${c.id}`} className="inline-flex min-h-11 items-center hover:text-volt">
                   {c.label}
                 </Link>
               </li>
@@ -26,9 +26,9 @@ export function Footer() {
         </nav>
         <nav aria-label="Help">
           <h2 className="font-display text-lg uppercase">Vernu</h2>
-          <ul className="mt-3 space-y-2 text-sm text-paper/70">
-            <li><Link href="/signin" className="hover:text-volt">Your account</Link></li>
-            <li><Link href="/cart" className="hover:text-volt">Your bag</Link></li>
+          <ul className="mt-1 text-sm text-paper/70">
+            <li><Link href="/signin" className="inline-flex min-h-11 items-center hover:text-volt">Your account</Link></li>
+            <li><Link href="/cart" className="inline-flex min-h-11 items-center hover:text-volt">Your bag</Link></li>
           </ul>
         </nav>
       </div>

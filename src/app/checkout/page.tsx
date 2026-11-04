@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { CheckoutForm } from "@/components/checkout/CheckoutForm";
 import { getCurrentUser } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 
+/** Signed-in customers check out as themselves; everyone else checks out as a guest. */
 async function CheckoutGate() {
-  const user = await getCurrentUser();
-  if (!user) redirect("/signin?next=/checkout");
-  return <CheckoutForm user={user} />;
+  return <CheckoutForm user={await getCurrentUser()} />;
 }
 
 export default function CheckoutPage() {

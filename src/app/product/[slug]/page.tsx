@@ -34,9 +34,9 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
   return (
     <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
       <nav aria-label="Breadcrumb" className="text-sm text-smoke">
-        <Link href="/shop" className="hover:text-ink">Shop</Link>
+        <Link href="/shop" className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-ink">Shop</Link>
         {" / "}
-        <Link href={`/shop?cat=${product.category}`} className="hover:text-ink">{category?.label}</Link>
+        <Link href={`/shop?cat=${product.category}`} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-ink">{category?.label}</Link>
       </nav>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
@@ -75,12 +75,12 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
           <p className="mt-5 text-2xl font-semibold tabular-nums">{formatPrice(product.price)}</p>
 
           <AddToBag product={product} />
-
-          <p className="mt-8 leading-relaxed">{product.description}</p>
-          <ul className="mt-6 space-y-2 border-t border-ink/10 pt-6 text-sm text-smoke">
+          <ul className="mt-4 space-y-1 text-sm text-smoke">
             <li>✦ Free UK delivery on orders over £75</li>
             <li>✦ Free 30-day returns</li>
           </ul>
+
+          <p className="mt-8 border-t border-ink/10 pt-6 leading-relaxed">{product.description}</p>
         </div>
       </div>
 

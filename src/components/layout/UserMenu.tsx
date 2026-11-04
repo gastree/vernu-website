@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { buttonClass } from "@/components/ui/button-styles";
 import { signOut } from "@/lib/actions";
 import { getCurrentUser } from "@/lib/session";
 
@@ -7,7 +8,7 @@ export async function UserMenu() {
 
   if (!user) {
     return (
-      <Link href="/signin" className="rounded-full px-3.5 py-2 text-sm font-semibold hover:bg-mist">
+      <Link href="/signin" className={buttonClass({ variant: "text", size: "sm", className: "px-2" })}>
         Sign in
       </Link>
     );
@@ -18,7 +19,7 @@ export async function UserMenu() {
       <span className="hidden text-sm sm:inline">
         Hi, <span className="font-semibold">{user.name.split(" ")[0]}</span>
       </span>
-      <button type="submit" className="rounded-full px-3 py-2 text-sm font-semibold text-smoke hover:bg-mist hover:text-ink">
+      <button type="submit" className={buttonClass({ variant: "text", size: "sm", className: "px-2 text-smoke hover:text-ink" })}>
         Sign out
       </button>
     </form>

@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { useState } from "react";
+import { Button, useSuccessFlash } from "@/components/ui/Button";
 import type { Product } from "@/lib/products";
 import { useCart } from "@/store/cart";
 import { SizePicker } from "./SizePicker";
@@ -13,6 +14,7 @@ export function AddToBag({ product, label = "Add to bag" }: AddToBagProps) {
   const [size, setSize] = useState<string | null>(null);
   const [missingSize, setMissingSize] = useState(false);
   const [shake, setShake] = useState(0);
+  const [isAdded, flashAdded] = useSuccessFlash();
 
   const onAdd = () => {
     if (!size) {
@@ -21,6 +23,7 @@ export function AddToBag({ product, label = "Add to bag" }: AddToBagProps) {
       return;
     }
     add({ productId: product.id, size, qty: 1 });
+    flashAdded();
   };
 
   return (
@@ -37,13 +40,9 @@ export function AddToBag({ product, label = "Add to bag" }: AddToBagProps) {
           }}
         />
       </motion.div>
-      <button
-        type="button"
-        onClick={onAdd}
-        className="w-full rounded-full bg-ink py-4 text-lg font-bold text-paper transition-transform hover:scale-[1.02] active:scale-[0.98]"
-      >
+      <Button fullWidth icon="bag" onClick={onAdd} status={isAdded ? "success" : "idle"} successLabel="Added">
         {label}
-      </button>
+      </Button>
     </div>
   );
 }

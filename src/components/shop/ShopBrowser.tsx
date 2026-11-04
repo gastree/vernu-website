@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ProductCard } from "@/components/product/ProductCard";
+import { buttonClass } from "@/components/ui/button-styles";
 import { CATEGORIES, filterProducts, type Product, type SortKey } from "@/lib/products";
 
 const SORTS: { id: SortKey; label: string }[] = [
@@ -40,7 +41,7 @@ export function ShopBrowser({ products }: { products: readonly Product[] }) {
           <select
             value={sort}
             onChange={(e) => router.replace(hrefWith({ sort: e.target.value === "featured" ? null : e.target.value }), { scroll: false })}
-            className="rounded-full border border-ink/20 bg-paper px-4 py-2 font-semibold"
+            className="min-h-11 rounded-full border border-ink/60 bg-white px-4 font-semibold"
           >
             {SORTS.map((s) => (
               <option key={s.id} value={s.id}>
@@ -51,8 +52,8 @@ export function ShopBrowser({ products }: { products: readonly Product[] }) {
         </label>
       </div>
 
-      <nav aria-label="Categories" className="no-scrollbar -mx-4 mt-8 overflow-x-auto px-4">
-        <ul className="flex w-max gap-2">
+      <nav aria-label="Categories" className="no-scrollbar -mx-4 mt-8 overflow-x-auto px-4 py-1">
+        <ul className="flex w-max gap-2.5">
           {[{ id: null, label: "All" }, ...CATEGORIES].map((c) => {
             const isActive = (c.id ?? null) === (active?.id ?? null);
             return (
@@ -61,14 +62,9 @@ export function ShopBrowser({ products }: { products: readonly Product[] }) {
                   href={hrefWith({ cat: c.id })}
                   scroll={false}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative block rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-                    isActive ? "text-paper" : "bg-mist hover:bg-[#d9d7cf]"
-                  }`}
+                  className={buttonClass({ variant: "chip" })}
                 >
-                  {isActive && (
-                    <motion.span layoutId="cat-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
-                  )}
-                  <span className="relative">{c.label}</span>
+                  {c.label}
                 </Link>
               </li>
             );

@@ -9,6 +9,15 @@
   --color-volt: #d7ff3a;
   --color-ember: #ff5a1f;
   --color-danger: #d6262b;
+  /* Dark form card (sign in, sign up, forgot password). Ratios are against the card. */
+  --color-card-top: #222226;
+  --color-card-bottom: #141416;
+  --color-field: #0e0e10;
+  --color-field-rim: #6e6e76; /* 3.1:1 field edge */
+  --color-card-label: #ececee; /* 13:1 */
+  --color-card-muted: #b0b0b5; /* ~7:1 subtitle */
+  --color-card-hint: #8c8c92; /* 4.7:1 hints and helper text */
+  --color-danger-soft: #ff8f87; /* 7.2:1; the brand red is only 3.2:1 on the card */
 
   --font-display: var(--font-anton), "Impact", sans-serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
@@ -19,6 +28,16 @@
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+  }
+}
+
+/* Sticky header height: 4rem bar, plus the 2.875rem nav-pill row below md. */
+:root {
+  --header-h: 6.875rem;
+}
+@media (min-width: 48rem) {
+  :root {
+    --header-h: 4rem;
   }
 }
 
@@ -38,10 +57,18 @@ body {
   color: var(--color-ink);
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-ember);
-  outline-offset: 3px;
-  border-radius: 4px;
+/*
+ * Two-tone focus ring: an ink outline with a paper gap, so it reads on paper (ink ring)
+ * and on dark sections (paper gap). Ember alone was 2.8:1 on paper, under the 3:1 minimum.
+ * In the base layer so component styles (buttons) can shape it.
+ */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-paper);
+    border-radius: 4px;
+  }
 }
 
 /* Film grain for dark, atmospheric sections. */
@@ -73,5 +100,256 @@ body {
   }
   .animate-marquee {
     animation: none;
+  }
+}
+
+/*
+ * Closure: horizontal rails size their cards so ~30% of the next card peeks in at the
+ * right edge (1 card + peek on phones, 2 from sm, 3 from lg), telling people there's more.
+ */
+.peek-rail {
+  --rail-pad: 1rem;
+  --rail-gap: 1rem;
+  --rail-cols: 1;
+  gap: var(--rail-gap);
+  padding-inline: var(--rail-pad);
+  scroll-padding-inline: var(--rail-pad);
+}
+.peek-rail > * {
+  flex-shrink: 0;
+  width: calc((100vw - var(--rail-pad) - var(--rail-cols) * var(--rail-gap)) / (var(--rail-cols) + 0.3));
+}
+@media (min-width: 40rem) {
+  .peek-rail {
+    --rail-pad: 1.5rem;
+    --rail-cols: 2;
+  }
+}
+@media (min-width: 64rem) {
+  .peek-rail {
+    --rail-cols: 3;
+  }
+}
+@media (min-width: 80rem) {
+  .peek-rail {
+    /* Line the first card up with the 80rem page container. */
+    --rail-pad: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem));
+  }
+}
+
+/* ---------------------------------------------------------------------------------------
+ * Buttons: one system for every button and button-styled link (see components/ui/button).
+ * Light from above: a lit 1px top edge, a recessed track, a soft shadow falling downward.
+ * ------------------------------------------------------------------------------------- */
+@layer components {
+  .btn {
+    --btn-fill: #fff;
+    --btn-text: var(--color-ink);
+    --btn-rim: rgb(11 11 12 / 0.6); /* 5.0:1 against paper */
+    --btn-rim-lit: var(--color-ink);
+    --btn-highlight: inset 0 1px 0 rgb(255 255 255 / 0.16);
+    --btn-track: rgb(11 11 12 / 0.06);
+    --btn-track-lit: rgb(11 11 12 / 0.12);
+    --btn-drop: 0 8px 24px rgb(11 11 12 / 0.14);
+    --btn-drop-pressed: 0 2px 8px rgb(11 11 12 / 0.2);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding-inline: 1.5rem;
+    border: 1px solid var(--btn-rim);
+    border-radius: 9999px;
+    background-color: var(--btn-fill);
+    color: var(--btn-text);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-transform: none;
+    white-space: nowrap;
+    box-shadow: var(--btn-highlight), 0 0 0 3px var(--btn-track), var(--btn-drop);
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      border-color 200ms ease-out,
+      box-shadow 200ms ease-out,
+      background-color 200ms ease-out,
+      color 200ms ease-out,
+      transform 120ms ease-out;
+  }
+
+  /* Every button gets at least a 44x44 hit area, even when it looks smaller. */
+  .btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    translate: -50% -50%;
+  }
+
+  /* Tones: "on dark" for ink sections and the hero video. */
+  .btn-on-dark {
+    --btn-track: rgb(0 0 0 / 0.35);
+    --btn-track-lit: rgb(255 255 255 / 0.1);
+    --btn-drop: 0 8px 24px rgb(0 0 0 / 0.45);
+    --btn-drop-pressed: 0 2px 8px rgb(0 0 0 / 0.5);
+  }
+
+  /* Variants */
+  .btn-primary {
+    --btn-fill: var(--color-ink);
+    --btn-text: #fff;
+    --btn-rim: var(--color-volt);
+    --btn-rim-lit: var(--color-volt);
+    --btn-track-lit: rgb(215 255 58 / 0.35);
+  }
+  .btn-primary.btn-on-dark {
+    --btn-fill: var(--color-ink-2);
+  }
+
+  .btn-secondary.btn-on-dark,
+  .btn-icon.btn-on-dark {
+    --btn-fill: rgb(11 11 12 / 0.7);
+    --btn-text: #fff;
+    --btn-rim: rgb(255 255 255 / 0.55); /* 5.3:1 on ink; keeps 3:1+ over the hero film */
+    --btn-rim-lit: rgb(255 255 255 / 0.9);
+    backdrop-filter: blur(12px);
+  }
+
+  .btn-icon {
+    width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+  }
+
+  .btn-chip {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+  }
+  .btn-chip:is([aria-pressed="true"], [aria-current="page"], :has(input:checked)) {
+    --btn-fill: var(--color-ink);
+    --btn-text: #fff;
+    --btn-rim: var(--color-ink);
+    --btn-rim-lit: var(--color-ink);
+  }
+
+  .btn-chip.btn-on-dark:is([aria-pressed="true"], [aria-current="page"], :has(input:checked)) {
+    --btn-fill: var(--color-paper);
+    --btn-text: var(--color-ink);
+    --btn-rim: var(--color-paper);
+    --btn-rim-lit: var(--color-paper);
+  }
+
+  .btn-text {
+    --btn-fill: transparent;
+    --btn-text: currentColor;
+    --btn-rim: transparent;
+    --btn-rim-lit: transparent;
+    --btn-highlight: 0 0 #0000;
+    --btn-track: transparent;
+    --btn-track-lit: transparent;
+    --btn-drop: 0 0 #0000;
+    --btn-drop-pressed: 0 0 #0000;
+    min-height: 2.75rem;
+    padding-inline: 0.25rem;
+    text-underline-offset: 4px;
+  }
+
+  /* Form submit buttons: same height as the 56px fields beside them. */
+  .btn-lg {
+    min-height: 3.5rem;
+  }
+
+  .btn-sm {
+    min-height: 2.25rem;
+    padding-inline: 1rem;
+    font-size: 0.9375rem;
+  }
+  .btn-text.btn-sm {
+    padding-inline: 0.25rem;
+  }
+
+  /* States. `.is-*` classes force a state for the /buttons reference page. */
+  .btn.is-hover {
+    border-color: var(--btn-rim-lit);
+    box-shadow: var(--btn-highlight), 0 0 0 3px var(--btn-track-lit), var(--btn-drop);
+  }
+  @media (hover: hover) {
+    .btn:hover:not(:disabled, [aria-disabled="true"]) {
+      border-color: var(--btn-rim-lit);
+      box-shadow: var(--btn-highlight), 0 0 0 3px var(--btn-track-lit), var(--btn-drop);
+    }
+  }
+  .btn-text.is-hover,
+  .btn-text:hover {
+    text-decoration-line: underline;
+  }
+
+  .btn:active:not(:disabled, [aria-disabled="true"]),
+  .btn.is-active {
+    transform: translateY(1px);
+    box-shadow: var(--btn-highlight), 0 0 0 3px var(--btn-track), var(--btn-drop-pressed);
+    transition-duration: 120ms;
+  }
+
+  .btn:focus-visible,
+  .btn:has(input:focus-visible),
+  .btn.is-focus {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 9999px;
+    box-shadow: var(--btn-highlight), 0 0 0 2px var(--color-paper), var(--btn-drop);
+  }
+
+  .btn:disabled,
+  .btn[data-disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .btn[aria-busy="true"] {
+    cursor: progress;
+  }
+  .btn-primary[data-status="success"] {
+    --btn-text: var(--color-volt);
+    box-shadow: var(--btn-highlight), 0 0 0 3px var(--btn-track-lit), var(--btn-drop);
+  }
+
+  .btn-spinner {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 9999px;
+    animation: btn-spin 700ms linear infinite;
+  }
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes btn-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* Reduced motion: every state change stays, the movement goes. */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition-property: border-color, box-shadow, background-color, color;
+  }
+  .btn:active:not(:disabled, [aria-disabled="true"]),
+  .btn.is-active {
+    transform: none;
+  }
+  .btn-spinner {
+    animation: btn-pulse 900ms ease-in-out infinite alternate;
   }
 }

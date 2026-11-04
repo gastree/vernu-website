@@ -1,6 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import { buttonClass } from "@/components/ui/button-styles";
+import { Icon } from "@/components/ui/icons";
 import { bagCount, useCart, useHydrated } from "@/store/cart";
 
 export function CartButton() {
@@ -13,13 +15,10 @@ export function CartButton() {
     <button
       type="button"
       onClick={() => setOpen(true)}
-      className="relative flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-mist"
+      className={buttonClass({ variant: "icon" })}
       aria-label={`Open bag, ${shown} ${shown === 1 ? "item" : "items"}`}
     >
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-        <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" strokeLinejoin="round" />
-        <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-      </svg>
+      <Icon name="bag" />
       <AnimatePresence>
         {shown > 0 && (
           <motion.span

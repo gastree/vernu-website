@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { FREE_SHIPPING_FROM, formatPrice } from "@/lib/pricing";
 import { bagSubtotal, useCart } from "@/store/cart";
+import { buttonClass } from "@/components/ui/button-styles";
+import { Icon } from "@/components/ui/icons";
 import { BagLineItem } from "./BagLineItem";
 
 export function CartDrawer() {
@@ -24,7 +26,7 @@ export function CartDrawer() {
       {isOpen && (
         <div className="fixed inset-0 z-50">
           <motion.div
-            className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink/70 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -46,12 +48,10 @@ export function CartDrawer() {
                 type="button"
                 autoFocus
                 onClick={() => setOpen(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-mist"
+                className={buttonClass({ variant: "icon" })}
                 aria-label="Close bag"
               >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" stroke="currentColor" strokeWidth="2" aria-hidden>
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
+                <Icon name="close" />
               </button>
             </div>
 
@@ -59,8 +59,9 @@ export function CartDrawer() {
               <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
                 <p className="font-display text-4xl uppercase">It&apos;s empty in here</p>
                 <p className="text-smoke">Find something that moves you.</p>
-                <Link href="/shop" onClick={() => setOpen(false)} className="rounded-full bg-ink px-6 py-3 font-semibold text-paper hover:bg-ink-2">
+                <Link href="/shop" onClick={() => setOpen(false)} className={buttonClass({ className: "gap-2.5" })}>
                   Start shopping
+                  <Icon name="arrow" />
                 </Link>
               </div>
             ) : (
@@ -85,7 +86,7 @@ export function CartDrawer() {
                     <BagLineItem key={line.key} line={line} compact />
                   ))}
                 </ul>
-                <div className="space-y-3 border-t border-ink/10 px-6 py-5">
+                <div className="space-y-4 border-t border-ink/10 px-6 py-5">
                   <div className="flex justify-between text-lg font-semibold">
                     <span>Subtotal</span>
                     <span className="tabular-nums">{formatPrice(subtotal)}</span>
@@ -93,14 +94,15 @@ export function CartDrawer() {
                   <Link
                     href="/checkout"
                     onClick={() => setOpen(false)}
-                    className="block rounded-full bg-volt py-4 text-center font-bold text-ink transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                    className={buttonClass({ fullWidth: true, className: "gap-2.5" })}
                   >
-                    Checkout
+                    Continue to checkout
+                    <Icon name="arrow" />
                   </Link>
                   <Link
                     href="/cart"
                     onClick={() => setOpen(false)}
-                    className="block rounded-full border border-ink/20 py-3 text-center font-semibold hover:border-ink"
+                    className={buttonClass({ variant: "secondary", fullWidth: true })}
                   >
                     View bag
                   </Link>

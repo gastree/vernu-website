@@ -1,5 +1,7 @@
 "use client";
 
+import { buttonClass } from "@/components/ui/button-styles";
+
 type SizePickerProps = {
   sizes: readonly string[];
   value: string | null;
@@ -14,19 +16,13 @@ export function SizePicker({ sizes, value, onChange, prefix = "", invalid = fals
       <legend className={`text-sm font-semibold ${invalid ? "text-danger" : ""}`}>
         {invalid ? "Please pick a size" : "Select size"}
       </legend>
-      <div className="mt-3 grid grid-cols-4 gap-2">
+      <div className="mt-3 grid grid-cols-4 gap-2.5">
         {sizes.map((size) => {
           const checked = value === size;
           return (
             <label
               key={size}
-              className={`flex h-12 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-all has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ember ${
-                checked
-                  ? "border-ink bg-ink text-paper"
-                  : invalid
-                    ? "border-danger/60 hover:border-ink"
-                    : "border-ink/15 hover:border-ink"
-              }`}
+              className={buttonClass({ variant: "chip", className: `px-2 ${invalid && !checked ? "border-danger" : ""}` })}
             >
               <input
                 type="radio"
